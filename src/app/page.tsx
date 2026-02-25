@@ -1,3 +1,6 @@
+'use client'
+
+import { LanguageProvider } from '@/context/LanguageContext'
 import Navbar from '@/components/Navbar'
 import Hero from '@/components/Hero'
 import StatsBar from '@/components/StatsBar'
@@ -12,7 +15,7 @@ import BackToTop from '@/components/BackToTop'
 
 export default function Home() {
   return (
-    <>
+    <LanguageProvider>
       <Navbar />
       <Hero />
       <StatsBar />
@@ -24,6 +27,6 @@ export default function Home() {
       <Contact />
       <Footer />
       <BackToTop />
-    </>
+    </LanguageProvider>
   )
 }

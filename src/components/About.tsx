@@ -1,6 +1,11 @@
+'use client'
+
 import ScrollReveal from './ScrollReveal'
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function About() {
+  const { t } = useLanguage()
+
   return (
     <section className="section" id="about">
       <div className="container">
@@ -13,15 +18,9 @@ export default function About() {
           </ScrollReveal>
           <ScrollReveal>
             <div className="about-text">
-              <h2>เกี่ยวกับ <span className="text-primary">MySGG</span></h2>
-              <p>
-                MySGG ก่อตั้งขึ้นด้วยวิสัยทัศน์ที่จะเป็นผู้นำด้านอุตสาหกรรมการผลิตที่มีคุณภาพและยั่งยืน
-                บริษัทมุ่งมั่นพัฒนาเทคโนโลยีการผลิตอย่างต่อเนื่อง เพื่อตอบสนองความต้องการของตลาดทั้งในและต่างประเทศ
-              </p>
-              <p>
-                เราเชื่อมั่นในพลังของนวัตกรรมและความเป็นเลิศในทุกกระบวนการ
-                จากวัตถุดิบสู่ผลิตภัณฑ์สำเร็จรูป ทุกขั้นตอนผ่านการควบคุมคุณภาพอย่างเข้มงวดตามมาตรฐานสากล
-              </p>
+              <h2>{t('about.title')} <span className="text-primary">MySGG</span></h2>
+              <p>{t('about.desc1')}</p>
+              <p>{t('about.desc2')}</p>
               <div className="about-features">
                 <div className="about-feature"><i className="fas fa-check-circle" /> ISO 9001:2015</div>
                 <div className="about-feature"><i className="fas fa-check-circle" /> GMP Certified</div>

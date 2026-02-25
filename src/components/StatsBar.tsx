@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { useLanguage } from '@/context/LanguageContext'
 
 function useCountUp(target: number, shouldStart: boolean) {
   const [value, setValue] = useState(0)
@@ -19,6 +20,7 @@ function useCountUp(target: number, shouldStart: boolean) {
 }
 
 export default function StatsBar() {
+  const { t } = useLanguage()
   const ref = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
 
@@ -40,10 +42,10 @@ export default function StatsBar() {
     <section className="stats-bar" ref={ref}>
       <div className="container">
         <div className="stats-grid">
-          <div className="stat-item"><h3>{stat1.toLocaleString()}+</h3><p>ปีแห่งประสบการณ์</p></div>
-          <div className="stat-item"><h3>{stat2.toLocaleString()}+</h3><p>ลูกค้าทั่วโลก</p></div>
-          <div className="stat-item"><h3>{stat3.toLocaleString()}+</h3><p>ผลิตภัณฑ์</p></div>
-          <div className="stat-item"><h3>{stat4.toLocaleString()}+</h3><p>พนักงาน</p></div>
+          <div className="stat-item"><h3>{stat1.toLocaleString()}+</h3><p>{t('stats.years')}</p></div>
+          <div className="stat-item"><h3>{stat2.toLocaleString()}+</h3><p>{t('stats.clients')}</p></div>
+          <div className="stat-item"><h3>{stat3.toLocaleString()}+</h3><p>{t('stats.products')}</p></div>
+          <div className="stat-item"><h3>{stat4.toLocaleString()}+</h3><p>{t('stats.employees')}</p></div>
         </div>
       </div>
     </section>

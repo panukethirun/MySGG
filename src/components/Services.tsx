@@ -1,27 +1,32 @@
-import ScrollReveal from './ScrollReveal'
+'use client'
 
-const services = [
-  { icon: 'fa-pencil-ruler', title: 'ออกแบบผลิตภัณฑ์', desc: 'ทีมดีไซน์มืออาชีพพร้อมให้คำปรึกษาและออกแบบบรรจุภัณฑ์ที่ตอบโจทย์แบรนด์ของคุณ' },
-  { icon: 'fa-flask', title: 'วิจัยและพัฒนา', desc: 'ศูนย์ R&D ที่ทันสมัย พัฒนาวัสดุและเทคโนโลยีใหม่ๆ อย่างต่อเนื่อง' },
-  { icon: 'fa-industry', title: 'ผลิตครบวงจร', desc: 'สายการผลิตที่ทันสมัย ควบคุมคุณภาพทุกขั้นตอน พร้อมกำลังผลิตขนาดใหญ่' },
-  { icon: 'fa-truck', title: 'จัดส่งทั่วโลก', desc: 'ระบบ Logistics ที่มีประสิทธิภาพ จัดส่งตรงเวลาทั้งในและต่างประเทศ' },
+import ScrollReveal from './ScrollReveal'
+import { useLanguage } from '@/context/LanguageContext'
+
+const serviceKeys = [
+  { icon: 'fa-pencil-ruler', titleKey: 'services.design.title', descKey: 'services.design.desc' },
+  { icon: 'fa-flask', titleKey: 'services.rnd.title', descKey: 'services.rnd.desc' },
+  { icon: 'fa-industry', titleKey: 'services.production.title', descKey: 'services.production.desc' },
+  { icon: 'fa-truck', titleKey: 'services.logistics.title', descKey: 'services.logistics.desc' },
 ]
 
 export default function Services() {
+  const { t } = useLanguage()
+
   return (
     <section className="section" id="services">
       <div className="container">
         <div className="text-center">
-          <ScrollReveal><h2 className="section-title">บริการของเรา</h2></ScrollReveal>
-          <ScrollReveal><p className="section-subtitle">บริการครบวงจรตั้งแต่การออกแบบจนถึงจัดส่ง</p></ScrollReveal>
+          <ScrollReveal><h2 className="section-title">{t('services.title')}</h2></ScrollReveal>
+          <ScrollReveal><p className="section-subtitle">{t('services.subtitle')}</p></ScrollReveal>
         </div>
         <div className="services-grid">
-          {services.map((s) => (
-            <ScrollReveal key={s.title}>
+          {serviceKeys.map((s) => (
+            <ScrollReveal key={s.titleKey}>
               <div className="service-card">
                 <div className="service-icon"><i className={`fas ${s.icon}`} /></div>
-                <h3>{s.title}</h3>
-                <p>{s.desc}</p>
+                <h3>{t(s.titleKey)}</h3>
+                <p>{t(s.descKey)}</p>
               </div>
             </ScrollReveal>
           ))}

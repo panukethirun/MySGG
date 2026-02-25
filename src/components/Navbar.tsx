@@ -1,21 +1,23 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-
-const navLinks = [
-  { href: '#home', label: 'หน้าแรก' },
-  { href: '#about', label: 'เกี่ยวกับเรา' },
-  { href: '#products', label: 'ผลิตภัณฑ์' },
-  { href: '#services', label: 'บริการ' },
-  { href: '#investor', label: 'นักลงทุน' },
-  { href: '#news', label: 'ข่าวสาร' },
-  { href: '#contact', label: 'ติดต่อเรา' },
-]
+import { useLanguage } from '@/context/LanguageContext'
 
 export default function Navbar() {
+  const { lang, setLang, t } = useLanguage()
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [menuOpen, setMenuOpen] = useState(false)
+
+  const navLinks = [
+    { href: '#home', labelKey: 'nav.home' },
+    { href: '#about', labelKey: 'nav.about' },
+    { href: '#products', labelKey: 'nav.products' },
+    { href: '#services', labelKey: 'nav.services' },
+    { href: '#investor', labelKey: 'nav.investor' },
+    { href: '#news', labelKey: 'nav.news' },
+    { href: '#contact', labelKey: 'nav.contact' },
+  ]
 
   useEffect(() => {
     const handleScroll = () => {
@@ -57,12 +59,24 @@ export default function Navbar() {
               className={activeSection === link.href.slice(1) ? 'active' : ''}
               onClick={(e) => { e.preventDefault(); scrollTo(link.href) }}
             >
-              {link.label}
+              {t(link.labelKey)}
             </a>
           ))}
           <div className="nav-lang">
-            <a href="#" className="active">TH</a>
-            <a href="#">EN</a>
+            <a
+              href="#"
+              className={lang === 'th' ? 'active' : ''}
+              onClick={(e) => { e.preventDefault(); setLang('th') }}
+            >
+              TH
+            </a>
+            <a
+              href="#"
+              className={lang === 'en' ? 'active' : ''}
+              onClick={(e) => { e.preventDefault(); setLang('en') }}
+            >
+              EN
+            </a>
           </div>
         </div>
 
@@ -78,9 +92,25 @@ export default function Navbar() {
             href={link.href}
             onClick={(e) => { e.preventDefault(); scrollTo(link.href) }}
           >
-            {link.label}
+            {t(link.labelKey)}
           </a>
         ))}
+        <div className="nav-lang" style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 12 }}>
+          <a
+            href="#"
+            className={lang === 'th' ? 'active' : ''}
+            onClick={(e) => { e.preventDefault(); setLang('th'); setMenuOpen(false) }}
+          >
+            TH
+          </a>
+          <a
+            href="#"
+            className={lang === 'en' ? 'active' : ''}
+            onClick={(e) => { e.preventDefault(); setLang('en'); setMenuOpen(false) }}
+          >
+            EN
+          </a>
+        </div>
       </div>
     </nav>
   )

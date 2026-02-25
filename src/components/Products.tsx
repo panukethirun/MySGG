@@ -1,34 +1,39 @@
-import ScrollReveal from './ScrollReveal'
+'use client'
 
-const products = [
-  { icon: 'fa-box-open', title: 'บรรจุภัณฑ์อาหาร', desc: 'บรรจุภัณฑ์สำหรับอุตสาหกรรมอาหารและเครื่องดื่ม ได้มาตรฐาน Food Grade ปลอดภัยต่อผู้บริโภค', badge: 'ยอดนิยม' },
-  { icon: 'fa-prescription-bottle', title: 'บรรจุภัณฑ์การแพทย์', desc: 'บรรจุภัณฑ์สำหรับผลิตภัณฑ์ทางการแพทย์และเวชภัณฑ์ ผ่านมาตรฐาน Cleanroom', badge: 'ใหม่' },
-  { icon: 'fa-spray-can', title: 'บรรจุภัณฑ์อุปโภค', desc: 'บรรจุภัณฑ์สำหรับสินค้าอุปโภคบริโภค เช่น ผงซักฟอก น้ำยาปรับผ้านุ่ม น้ำยาล้างจาน' },
-  { icon: 'fa-seedling', title: 'บรรจุภัณฑ์เกษตร', desc: 'บรรจุภัณฑ์สำหรับผลิตภัณฑ์เกษตรกรรม ปุ๋ย เมล็ดพันธุ์ และอาหารสัตว์เลี้ยง' },
-  { icon: 'fa-recycle', title: 'บรรจุภัณฑ์รักษ์โลก', desc: 'บรรจุภัณฑ์ที่ผลิตจากวัสดุรีไซเคิลและย่อยสลายได้ทางชีวภาพ ลดผลกระทบต่อสิ่งแวดล้อม', badge: 'Eco' },
-  { icon: 'fa-cogs', title: 'สั่งผลิตพิเศษ', desc: 'บริการออกแบบและผลิตบรรจุภัณฑ์ตามความต้องการเฉพาะ พร้อมทีมดีไซน์มืออาชีพ' },
+import ScrollReveal from './ScrollReveal'
+import { useLanguage } from '@/context/LanguageContext'
+
+const productKeys = [
+  { icon: 'fa-box-open', titleKey: 'products.food.title', descKey: 'products.food.desc', badgeKey: 'products.food.badge' },
+  { icon: 'fa-prescription-bottle', titleKey: 'products.medical.title', descKey: 'products.medical.desc', badgeKey: 'products.medical.badge' },
+  { icon: 'fa-spray-can', titleKey: 'products.consumer.title', descKey: 'products.consumer.desc' },
+  { icon: 'fa-seedling', titleKey: 'products.agri.title', descKey: 'products.agri.desc' },
+  { icon: 'fa-recycle', titleKey: 'products.eco.title', descKey: 'products.eco.desc', badgeKey: 'products.eco.badge' },
+  { icon: 'fa-cogs', titleKey: 'products.custom.title', descKey: 'products.custom.desc' },
 ]
 
 export default function Products() {
+  const { t } = useLanguage()
+
   return (
     <section className="section products-section" id="products">
       <div className="container">
         <div className="text-center">
-          <ScrollReveal><h2 className="section-title">ผลิตภัณฑ์ของเรา</h2></ScrollReveal>
-          <ScrollReveal><p className="section-subtitle">ผลิตภัณฑ์คุณภาพสูงที่ตอบโจทย์ทุกอุตสาหกรรม</p></ScrollReveal>
+          <ScrollReveal><h2 className="section-title">{t('products.title')}</h2></ScrollReveal>
+          <ScrollReveal><p className="section-subtitle">{t('products.subtitle')}</p></ScrollReveal>
         </div>
         <div className="products-grid">
-          {products.map((p) => (
-            <ScrollReveal key={p.title}>
+          {productKeys.map((p) => (
+            <ScrollReveal key={p.titleKey}>
               <div className="product-card">
                 <div className="product-card-img">
                   <i className={`fas ${p.icon}`} />
-                  {p.badge && <span className="product-badge">{p.badge}</span>}
+                  {p.badgeKey && <span className="product-badge">{t(p.badgeKey)}</span>}
                 </div>
                 <div className="product-card-body">
-                  <h3>{p.title}</h3>
-                  <p>{p.desc}</p>
-                  <a href="#" className="product-link">ดูรายละเอียด <i className="fas fa-arrow-right" /></a>
+                  <h3>{t(p.titleKey)}</h3>
+                  <p>{t(p.descKey)}</p>
+                  <a href="#" className="product-link">{t('products.viewDetail')} <i className="fas fa-arrow-right" /></a>
                 </div>
               </div>
             </ScrollReveal>

@@ -1,28 +1,33 @@
-import ScrollReveal from './ScrollReveal'
+'use client'
 
-const irCards = [
-  { icon: 'fa-chart-line', title: 'ผลประกอบการ', desc: 'รายงานผลประกอบการรายไตรมาสและรายปี งบการเงิน และการวิเคราะห์ผลการดำเนินงาน' },
-  { icon: 'fa-file-alt', title: 'รายงานประจำปี', desc: 'รายงานประจำปี แบบ 56-1 One Report และเอกสารสำคัญสำหรับนักลงทุน' },
-  { icon: 'fa-users', title: 'การประชุมผู้ถือหุ้น', desc: 'หนังสือเชิญประชุม มติที่ประชุม และรายงานการประชุมผู้ถือหุ้น' },
-  { icon: 'fa-hand-holding-usd', title: 'นโยบายเงินปันผล', desc: 'บริษัทมีนโยบายจ่ายเงินปันผลไม่น้อยกว่า 40% ของกำไรสุทธิหลังหักภาษี' },
-  { icon: 'fa-shield-alt', title: 'การกำกับดูแลกิจการ', desc: 'นโยบายการกำกับดูแลกิจการที่ดี จริยธรรมธุรกิจ และการต่อต้านคอร์รัปชัน' },
-  { icon: 'fa-phone-alt', title: 'ติดต่อ IR', desc: 'ฝ่ายนักลงทุนสัมพันธ์พร้อมให้ข้อมูลและตอบคำถามนักลงทุนทุกท่าน' },
+import ScrollReveal from './ScrollReveal'
+import { useLanguage } from '@/context/LanguageContext'
+
+const irCardKeys = [
+  { icon: 'fa-chart-line', titleKey: 'investor.performance.title', descKey: 'investor.performance.desc' },
+  { icon: 'fa-file-alt', titleKey: 'investor.annual.title', descKey: 'investor.annual.desc' },
+  { icon: 'fa-users', titleKey: 'investor.meeting.title', descKey: 'investor.meeting.desc' },
+  { icon: 'fa-hand-holding-usd', titleKey: 'investor.dividend.title', descKey: 'investor.dividend.desc' },
+  { icon: 'fa-shield-alt', titleKey: 'investor.governance.title', descKey: 'investor.governance.desc' },
+  { icon: 'fa-phone-alt', titleKey: 'investor.irContact.title', descKey: 'investor.irContact.desc' },
 ]
 
 export default function InvestorRelations() {
+  const { t } = useLanguage()
+
   return (
     <section className="section investor-section" id="investor">
       <div className="container">
         <div className="text-center">
-          <ScrollReveal><h2 className="section-title" style={{ color: 'var(--white)' }}>นักลงทุนสัมพันธ์</h2></ScrollReveal>
-          <ScrollReveal><p className="section-subtitle">ข้อมูลสำหรับผู้ถือหุ้นและนักลงทุน</p></ScrollReveal>
+          <ScrollReveal><h2 className="section-title" style={{ color: 'var(--white)' }}>{t('investor.title')}</h2></ScrollReveal>
+          <ScrollReveal><p className="section-subtitle">{t('investor.subtitle')}</p></ScrollReveal>
         </div>
 
         <ScrollReveal>
           <div className="stock-ticker">
             <div className="stock-info">
               <h3>MYSGG <span style={{ color: 'var(--primary)' }}>.BK</span></h3>
-              <span>ตลาดหลักทรัพย์แห่งประเทศไทย (SET)</span>
+              <span>{t('investor.stockExchange')}</span>
             </div>
             <div className="stock-price">
               <div className="price">฿12.50</div>
@@ -32,12 +37,12 @@ export default function InvestorRelations() {
         </ScrollReveal>
 
         <div className="ir-grid" style={{ marginTop: 40 }}>
-          {irCards.map((card) => (
-            <ScrollReveal key={card.title}>
+          {irCardKeys.map((card) => (
+            <ScrollReveal key={card.titleKey}>
               <div className="ir-card">
                 <div className="ir-card-icon"><i className={`fas ${card.icon}`} /></div>
-                <h3>{card.title}</h3>
-                <p>{card.desc}</p>
+                <h3>{t(card.titleKey)}</h3>
+                <p>{t(card.descKey)}</p>
               </div>
             </ScrollReveal>
           ))}

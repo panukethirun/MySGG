@@ -1,20 +1,22 @@
+'use client'
+
+import { useLanguage } from '@/context/LanguageContext'
+
 export default function Hero() {
+  const { t } = useLanguage()
+
   return (
     <section className="hero" id="home">
       <div className="container">
         <div className="hero-content">
           <div className="hero-text">
             <h1>Smart <span>Manufacturing</span><br />Solutions</h1>
-            <p>
-              MySGG เป็นผู้นำด้านการผลิตและโซลูชันอุตสาหกรรมครบวงจร
-              ด้วยเทคโนโลยีที่ทันสมัยและประสบการณ์กว่า 20 ปี
-              เรามุ่งมั่นสร้างสรรค์ผลิตภัณฑ์คุณภาพสูงเพื่อตอบสนองทุกความต้องการของลูกค้า
-            </p>
+            <p>{t('hero.desc')}</p>
             <div className="hero-buttons">
               <a href="#products" className="btn btn-primary">
-                ดูผลิตภัณฑ์ <i className="fas fa-arrow-right" style={{ marginLeft: 8 }} />
+                {t('hero.viewProducts')} <i className="fas fa-arrow-right" style={{ marginLeft: 8 }} />
               </a>
-              <a href="#about" className="btn btn-outline">เกี่ยวกับเรา</a>
+              <a href="#about" className="btn btn-outline">{t('hero.aboutUs')}</a>
             </div>
           </div>
           <div className="hero-visual">
